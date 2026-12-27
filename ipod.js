@@ -142,6 +142,10 @@ function spring(set, value = 0, response = 0.35, damping = 1) {
 let flipped = false;
 const layFlip = (a) => {
   $("#device").style.transform = a ? `rotateY(${a * 180}deg)` : "";
+  // Safari ignores backface-visibility on the screen's own layers, so hide the far side outright once it's edge-on.
+  const front = Math.cos(a * Math.PI) > 0;
+  $("#face").style.visibility = front ? "" : "hidden";
+  $("#back").style.visibility = front ? "hidden" : "";
   const jack = getComputedStyle(document.documentElement).getPropertyValue("--W") / 2 - 110;
   $("#cable").style.transform = `translateX(calc(var(--u) * ${jack * Math.cos(a * Math.PI)})) scaleX(${Math.cos(a * Math.PI)})`;
 };
