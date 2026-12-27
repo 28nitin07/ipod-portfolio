@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Portfolio</title>
+<meta name="theme-color" content="#a9cf38">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <div id="cable" aria-hidden="true">
+    <svg viewBox="0 0 10 10" fill="none">
+      <path d="M0 0V-14C0 -62 150 -58 205 0C330 130 190 330 262 520S560 800 440 1010S330 1300 420 1500" vector-effect="non-scaling-stroke" />
+    </svg>
+    <i></i>
+  </div>
+
+  <div id="device">
+    <section id="face" aria-label="iPod-style portfolio player">
+      <div id="bezel">
+        <div id="screen" data-state="stopped">
+          <div id="preview" aria-hidden="true"></div>
+          <div id="half"></div>
+          <div id="full"></div>
+        </div>
+      </div>
+      <div id="wheel">
+        <button data-btn="menu">Menu</button>
+        <button data-btn="prev" aria-label="Previous track"><svg viewBox="0 0 40 20"><path d="M4 2h3v16H4zM22 2v16L8 10zM37 2v16L23 10z"/></svg></button>
+        <button data-btn="next" aria-label="Next track"><svg viewBox="0 0 40 20"><path d="M36 2h-3v16h3zM18 2v16l14-8zM3 2v16l14-8z"/></svg></button>
+        <button data-btn="play" aria-label="Play or pause"><svg viewBox="0 0 40 20"><path d="M5 2v16l15-8zM24 2h4v16h-4zM32 2h4v16h-4z"/></svg></button>
+        <button data-btn="center" aria-label="Select"></button>
+      </div>
+    </section>
+    <button id="back" aria-label="Turn the player back over"></button>
+  </div>
+</main>
+<p id="hint"></p>
+<div id="live" aria-live="polite"></div>
+<noscript>This portfolio needs JavaScript to run.</noscript>
+
+<script src="content.js"></script>
+<script src="music.js"></script>
+<script src="ipod.js"></script>
+</body>
+</html>
